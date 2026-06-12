@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Air Quality Map</title>
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+        />
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                font-family: "Arial Black", Arial, sans-serif;
+                background: #f5f5f5;
+                display: flex;
+                height: 100vh;
+            }
+
+            #mapContainer {
+                flex: 1;
+                position: relative;
+                height: 100%;
+            }
+
+            .sidebar {
+                width: 250px;
+                background: #fff;
+                padding: 30px;
+                border-left: 2px solid #000;
+                position: relative;
+            }
+
+            h1 {
+                font-size: 18px;
+                margin-bottom: 30px;
+                color: #000;
+                font-family: "Arial Black", Arial, sans-serif;
+                font-weight: 900;
+                letter-spacing: 0.05em;
+            }
+
+            .aqi-value {
+                font-size: 64px;
+                font-weight: 900;
+                margin-bottom: 10px;
+                color: #000;
+                font-family: "Arial Black", Arial, sans-serif;
+            }
+
+            .aqi-status {
+                font-size: 16px;
+                margin-bottom: 40px;
+                color: #000;
+                font-family: "Arial Black", Arial, sans-serif;
+                font-weight: 900;
+            }
+
+            .legend {
+                border-top: 2px solid #000;
+                padding-top: 20px;
+            }
+
+            .legend-title {
+                font-size: 14px;
+                font-weight: 900;
+                margin-bottom: 15px;
+                color: #000;
+                font-family: "Arial Black", Arial, sans-serif;
+                letter-spacing: 0.05em;
+            }
+
+            .legend-item {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+                font-size: 12px;
+                font-family: "Arial Black", Arial, sans-serif;
+                font-weight: 900;
+                color: #000;
+            }
+
+            .legend-color {
+                width: 20px;
+                height: 20px;
+                margin-right: 10px;
+                border: 2px solid #000;
+            }
+
+            #startBtn {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                padding: 18px 36px;
+                font-family: "Arial Black", Arial, sans-serif;
+                font-size: 16px;
+                font-weight: 900;
+                letter-spacing: 0.1em;
+                background: #fff;
+                border: 2px solid #000;
+                cursor: pointer;
+                z-index: 1000;
+            }
+
+            #startBtn:hover {
+                background: #f0f0f0;
+            }
+
+            #tokenBanner {
+                position: absolute;
+                bottom: 16px;
+                left: 50%;
+                transform: translateX(-50%);
+                background: #fff;
+                border: 2px solid #000;
+                padding: 10px 18px;
+                font-family: "Arial Black", Arial, sans-serif;
+                font-size: 12px;
+                font-weight: 900;
+                z-index: 1000;
+                display: none;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="mapContainer">
+            <button
+                id="startBtn"
+                onclick="
+                    initAudio();
+                    this.style.display = 'none';
+                "
+            >
+                START
+            </button>
+        </div>
+        <div class="sidebar">
+            <h1>UK Air Quality</h1>
+            <div class="aqi-value" id="aqiValue">--</div>
+            <div class="aqi-status" id="aqiStatus">Hover over map</div>
+            <div
+                class="aqi-location"
+                id="aqiLocation"
+                style="
+                    font-size: 13px;
+                    font-weight: 900;
+                    color: #666;
+                    margin-top: -30px;
+                    margin-bottom: 40px;
+                    font-family: &quot;Arial Black&quot;, Arial, sans-serif;
+                "
+            ></div>
+            <div class="legend">
+                <div class="legend-title">AQI Scale</div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #00e400"></div>
+                    <span>0-50 Good</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ffff00"></div>
+                    <span>51-100 Moderate</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ff7e00"></div>
+                    <span>101-150 Unhealthy</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #ff0000"></div>
+                    <span>151-200 Very Unhealthy</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #8f3f97"></div>
+                    <span>201-300 Hazardous</span>
+                </div>
+            </div>
+            <div
+                class="sidebar-footer"
+                style="
+                    position: absolute;
+                    bottom: 30px;
+                    font-family: &quot;Arial Black&quot;, Arial, sans-serif;
+                    font-size: 11px;
+                    font-weight: 900;
+                    color: #999;
+                "
+            >
+                <a
+                    href="https://chimedata.cargo.site/bluemap"
+                    target="_blank"
+                    style="colour: #999; text-decoration: none"
+                    >About The Project</a
+                >
+            </div>
+        </div>
+        <script src="bluemap.js"></script>
+        <script>
+            // Token
+            const AQICN_TOKEN = "d3554d1c259f69d2653b9fe21b3af504b1cc0e7c";
+
+            // PD loader
+            var heavyModule = null;
+            var loader = null;
+
+            window.onload = function () {
+                if (typeof bluemap_Module !== "undefined") {
+                    bluemap_Module().then((loadedModule) => {
+                        heavyModule = loadedModule;
+                        loader = new heavyModule.AudioLibLoader();
+                        console.log("Heavy Module & Loader Ready");
+                    });
+                }
+            };
+
+            async function initAudio() {
+                if (!loader || loader.webAudioContext) return;
+                try {
+                    await loader.init({
+                        blockSize: 128,
+                        printHook: (msg) => console.log("HV Print:", msg),
+                        sendHook: (name, msg) =>
+                            console.log("HV Send:", name, msg),
+                        webAudioContext: null,
+                    });
+                    loader.start();
+                    console.log("Audio Engine Started");
+                } catch (err) {
+                    console.error("Audio Init Failed:", err);
+                }
+            }
+
+            function sendToPatch(name, value) {
+                if (!loader) return;
+                if (loader.webAudioWorklet) {
+                    loader.sendFloatParameterToWorklet(name, value);
+                } else if (loader.audiolib) {
+                    loader.audiolib.setFloatParameter(name, value);
+                }
+            }
+
+            // AQI key
+            function getAQIStatus(aqi) {
+                if (aqi <= 50) return "Good";
+                if (aqi <= 100) return "Moderate";
+                if (aqi <= 150) return "Unhealthy";
+                if (aqi <= 200) return "Very Unhealthy";
+                return "Hazardous";
+            }
+
+            function getAQIColor(aqi) {
+                if (aqi <= 50) return "#00e400";
+                if (aqi <= 100) return "#ffff00";
+                if (aqi <= 150) return "#ff7e00";
+                if (aqi <= 200) return "#ff0000";
+                return "#8f3f97";
+            }
+
+            // Map initialisation
+            const map = L.map("mapContainer", {
+                center: [55, -3],
+                zoom: 5,
+                minZoom: 4,
+                maxZoom: 10,
+            });
+
+            L.tileLayer(
+                "https://api.maptiler.com/maps/backdrop-v4/{z}/{x}/{y}.png?key=tRMc4VXhv1BuhcRUXVcN",
+                {
+                    attribution:
+                        '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                },
+            ).addTo(map);
+
+            // AQI overlay
+            if (AQICN_TOKEN === "YOUR_TOKEN_HERE") {
+                document.getElementById("tokenBanner").style.display = "block";
+            } else {
+                L.tileLayer(
+                    `https://tiles.aqicn.org/tiles/usepa-aqi/{z}/{x}/{y}.png?token=${AQICN_TOKEN}`,
+                    {
+                        opacity: 0.6,
+                        attribution:
+                            'Air Quality © <a href="https://waqi.info">WAQI.info</a>',
+                        maxZoom: 10,
+                    },
+                ).addTo(map);
+            }
+
+            // Mouse - AQI lookup (via AQICN API) - PD patch
+            let restLat = null;
+            let restLng = null;
+            let moveTimeout = null;
+
+            async function fetchAQI(lat, lng) {
+                if (AQICN_TOKEN === "YOUR_TOKEN_HERE") return;
+
+                sendToPatch("lat", lat);
+                sendToPatch("lng", lng);
+
+                try {
+                    const url = `https://api.waqi.info/feed/geo:${lat.toFixed(3)};${lng.toFixed(3)}/?token=${AQICN_TOKEN}`;
+                    const res = await fetch(url);
+                    const data = await res.json();
+                    if (
+                        data.status === "ok" &&
+                        data.data &&
+                        data.data.aqi !== "-"
+                    ) {
+                        const aqi = parseInt(data.data.aqi, 10);
+                        document.getElementById("aqiValue").textContent = aqi;
+                        document.getElementById("aqiValue").style.color =
+                            getAQIColor(aqi);
+                        document.getElementById("aqiStatus").textContent =
+                            getAQIStatus(aqi);
+                        document.getElementById("aqiLocation").textContent =
+                            data.data.city.name ?? "";
+                        sendToPatch("aqi", aqi);
+                        sendToPatch("aqi_norm", aqi / 500);
+                    }
+                } catch (err) {
+                    console.warn("AQI fetch failed:", err);
+                }
+            }
+
+            map.on("mousemove", (e) => {
+                restLat = e.latlng.lat;
+                restLng = e.latlng.lng;
+                clearTimeout(moveTimeout);
+                moveTimeout = setTimeout(() => fetchAQI(restLat, restLng), 25);
+            });
+        </script>
+    </body>
+</html>
