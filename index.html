@@ -17,7 +17,7 @@
             }
 
             body {
-                font-family: "Arial Black", Arial, sans-serif;
+                font-family: Arial, sans-serif;
                 background: #f5f5f5;
                 display: flex;
                 height: 100vh;
@@ -33,47 +33,47 @@
                 width: 250px;
                 background: #fff;
                 padding: 30px;
-                border-left: 2px solid #000;
                 position: relative;
+                box-shadow: -1px 0 0 rgba(0, 0, 0, 0.08);
             }
 
             h1 {
                 font-size: 18px;
                 margin-bottom: 30px;
-                color: #000;
-                font-family: "Arial Black", Arial, sans-serif;
-                font-weight: 900;
-                letter-spacing: 0.05em;
+                color: #1a1a1a;
+                font-family: Arial, sans-serif;
+                font-weight: bold;
+                letter-spacing: 0.03em;
             }
 
             .aqi-value {
                 font-size: 64px;
-                font-weight: 900;
+                font-weight: bold;
                 margin-bottom: 10px;
-                color: #000;
-                font-family: "Arial Black", Arial, sans-serif;
+                color: #1a1a1a;
+                font-family: Arial, sans-serif;
             }
 
             .aqi-status {
                 font-size: 16px;
                 margin-bottom: 40px;
-                color: #000;
-                font-family: "Arial Black", Arial, sans-serif;
-                font-weight: 900;
+                color: #1a1a1a;
+                font-family: Arial, sans-serif;
+                font-weight: bold;
             }
 
             .legend {
-                border-top: 2px solid #000;
+                border-top: 1px solid #e0e0e0;
                 padding-top: 20px;
             }
 
             .legend-title {
                 font-size: 14px;
-                font-weight: 900;
+                font-weight: bold;
                 margin-bottom: 15px;
-                color: #000;
-                font-family: "Arial Black", Arial, sans-serif;
-                letter-spacing: 0.05em;
+                color: #1a1a1a;
+                font-family: Arial, sans-serif;
+                letter-spacing: 0.03em;
             }
 
             .legend-item {
@@ -81,16 +81,16 @@
                 align-items: center;
                 margin-bottom: 10px;
                 font-size: 12px;
-                font-family: "Arial Black", Arial, sans-serif;
-                font-weight: 900;
-                color: #000;
+                font-family: Arial, sans-serif;
+                font-weight: normal;
+                color: #333;
             }
 
             .legend-color {
                 width: 20px;
                 height: 20px;
                 margin-right: 10px;
-                border: 2px solid #000;
+                border-radius: 4px;
             }
 
             #startBtn {
@@ -99,14 +99,16 @@
                 left: 50%;
                 transform: translate(-50%, -50%);
                 padding: 18px 36px;
-                font-family: "Arial Black", Arial, sans-serif;
+                font-family: Arial, sans-serif;
                 font-size: 16px;
-                font-weight: 900;
-                letter-spacing: 0.1em;
+                font-weight: bold;
+                letter-spacing: 0.08em;
                 background: #fff;
-                border: 2px solid #000;
+                border: solid 0.3px grey;
+                border-radius: 999px;
                 cursor: pointer;
                 z-index: 1000;
+                transition: background 0s ease;
             }
 
             #startBtn:hover {
@@ -119,17 +121,236 @@
                 left: 50%;
                 transform: translateX(-50%);
                 background: #fff;
-                border: 2px solid #000;
+                border-radius: 8px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
                 padding: 10px 18px;
-                font-family: "Arial Black", Arial, sans-serif;
+                font-family: Arial, sans-serif;
                 font-size: 12px;
-                font-weight: 900;
+                font-weight: bold;
                 z-index: 1000;
                 display: none;
+            }
+
+            /* Landing page */
+            #landingPage {
+                position: fixed;
+                inset: 0;
+                background: #fff;
+                z-index: 2000;
+                display: flex;
+                flex-direction: column;
+                opacity: 1;
+                transition: opacity 0s ease;
+                font-family: Arial, sans-serif;
+                color: #1a1a1a;
+            }
+
+            #landingPage.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .landing-header {
+                padding: 2rem;
+                border-bottom: 1px solid #e0e0e0;
+                display: flex;
+                align-items: center;
+                gap: 2rem;
+            }
+
+            .landing-header h1 {
+                font-weight: bold;
+                font-size: 2rem;
+                letter-spacing: 0.08em;
+                margin-bottom: 0;
+                color: #1a1a1a;
+            }
+
+            .landing-header-sub {
+                font-size: 1.0rem;
+                letter-spacing: 0.38em;
+                text-transform: uppercase;
+                opacity: 0.7;
+                margin-top: 0.3rem;
+            }
+
+            .landing-body {
+                flex: 1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                overflow: auto;
+            }
+
+            .landing-col {
+                padding: 5rem 12rem;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: left;
+                text-align: left;
+                gap: 1.4rem;
+            }
+
+            .landing-col:first-child {
+                border-right: 1px solid #e0e0e0;
+            }
+
+            .landing-eyebrow {
+                font-size: 2.1rem;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: #1a1a1a;
+                font-weight: bold;
+            }
+
+            .landing-body-text {
+                font-size: 1rem;
+                line-height: 1.75;
+                color: #444;
+                max-width: 44ch;
+                font-weight: normal;
+            }
+
+            .landing-enter-btn {
+                margin-top: 1rem;
+                font-size: 0.95rem;
+                letter-spacing: 0.15em;
+                text-transform: uppercase;
+                font-weight: bold;
+                background: #fff;
+                border: solid 0.3px grey;
+                border-radius: 999px;
+                color: #1a1a1a;
+                padding: 0 1.8rem;
+                cursor: pointer;
+                width: fit-content;
+                font-family: Arial, sans-serif;
+                height: 56px;
+            }
+
+            .landing-enter-btn:hover {
+                background: #f0f0f0;
+            }
+
+            .landing-footer {
+                padding: 1.2rem 2rem;
+                border-top: 1px solid #e0e0e0;
+                font-size: 0.85rem;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: black;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            .landing-footer a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            @media (max-width: 800px) {
+                .landing-body {
+                    grid-template-columns: 1fr;
+                    overflow-y: auto;
+                }
+                .landing-col:first-child {
+                    border-right: none;
+                    border-bottom: 1px solid #e0e0e0;
+                }
+                .landing-col {
+                    padding: 2.5rem 2rem;
+                }
             }
         </style>
     </head>
     <body>
+        <!-- Landing page -->
+        <div id="landingPage">
+            <div class="landing-header">
+                <img
+                    src="logo.png"
+                    alt="Logo"
+                    style="height: 60px; width: auto;"
+                />
+                <div>
+                    <h1>AIR QUALITY SOUNDMAP</h1>
+                    <div class="landing-header-sub">UNIVERSITY OF GLASGOW - CHIME</div>
+                </div>
+            </div>
+
+            <div class="landing-body">
+                <div class="landing-col">
+                    <div class="landing-eyebrow">about the project</div>
+                    <p class="landing-body-text">
+                        This project is inspired by the
+                        <i>
+                            <a href="https://wwwen.ipe.org.cn/appdownload30_en/pc/index.html" target="none">
+                                'bluemap'
+                            </a>
+                        </i>
+                        application. commonly used in China as a means of 'Data Activism'.
+                        At this stage of the environmental crisis, it is
+                        <i>so</i>
+                        important that people engage with environmental data.
+                        This project aims to explore methods of engagement for that purpose.
+                    </p>
+
+                    <p class="landing-body-text">
+                        A secondary inquiry conducted as part of this project, is centred
+                        around accessible access to <i>engaging</i> data for blind or visually
+                        impaired populations. Heatmaps are an incredible way of visualising
+                        multi-dimensional data but can be inaccessible for users with visual impairments.
+                    </p>
+
+                    <p class="landing-body-text">
+                        The sonification aims to embody the data in a more emotional way -
+                        this means, with the aid of a screen reader, users can hear the
+                        AQI values and tab over to hear the location of that value.
+                    </p>
+
+                </div>
+
+                <div class="landing-col">
+                    <div class="landing-eyebrow">The Data</div>
+                    <p class="landing-body-text">
+                        The data being sonified, is provided by OpenAQ. A nonprofit organization
+                        that provides universal access to air quality data. Their API is live.
+                        Meaning, when you use this website the values you see and hear are indicative
+                        of the regional air quality.
+                    </p>
+
+                    <div class="landing-eyebrow">Sonification</div>
+                    <p class="landing-body-text">
+                        Measured on a scale of 0-300, the air quality data is fairly one dimensional.
+                        However the API provides additional location data also. The region of each air
+                        measuring station is also included. This has been harnessed as a seed for quasi-randomising
+                        sonic parameters. This gives a degree of uniqueness to each region and country and prompts
+                        users to explore the soundscapes of the globe.
+                    </p>
+
+                    <button class="landing-enter-btn" id="enterBtn">
+                        Enter
+                    </button>
+                </div>
+            </div>
+
+            <div class="landing-footer">
+                <span><a
+                    href= "https://playpatch.xyz/"
+                    target="_blank">CALLUM MALCOLM</a>,
+                      <a
+                    href= "https://www.gla.ac.uk/schools/socialpolitical/staff/yusun/"
+                    target="_blank">YU SUN</a></span>
+                <span
+                    ><a
+                        href="https://chimedata.cargo.site/sound-mapping"
+                        target="_blank"
+                        >DOCUMENTATION</a
+                    ></span
+                >
+            </div>
+        </div>
+
         <div id="mapContainer">
             <button
                 id="startBtn"
@@ -142,7 +363,6 @@
             </button>
         </div>
         <div class="sidebar">
-            <h1>UK Air Quality</h1>
             <div class="aqi-value" id="aqiValue">--</div>
             <div class="aqi-status" id="aqiStatus">Hover over map</div>
             <div
@@ -150,11 +370,11 @@
                 id="aqiLocation"
                 style="
                     font-size: 13px;
-                    font-weight: 900;
+                    font-weight: normal;
                     color: #666;
                     margin-top: -30px;
                     margin-bottom: 40px;
-                    font-family: &quot;Arial Black&quot;, Arial, sans-serif;
+                    font-family: Arial, sans-serif;
                 "
             ></div>
             <div class="legend">
@@ -185,22 +405,33 @@
                 style="
                     position: absolute;
                     bottom: 30px;
-                    font-family: &quot;Arial Black&quot;, Arial, sans-serif;
+                    font-family: Arial, sans-serif;
                     font-size: 11px;
-                    font-weight: 900;
+                    font-weight: normal;
                     color: #999;
                 "
             >
                 <a
                     href="https://chimedata.cargo.site/bluemap"
                     target="_blank"
-                    style="colour: #999; text-decoration: none"
+                    style="color: #999; text-decoration: none"
                     >About The Project</a
                 >
             </div>
         </div>
         <script src="bluemap.js"></script>
         <script>
+            // Landing page
+            document
+                .getElementById("enterBtn")
+                .addEventListener("click", () => {
+                    const landing = document.getElementById("landingPage");
+                    landing.classList.add("hidden");
+                    setTimeout(() => {
+                        landing.style.display = "none";
+                    }, 650);
+                });
+
             // Token
             const AQICN_TOKEN = "d3554d1c259f69d2653b9fe21b3af504b1cc0e7c";
 
